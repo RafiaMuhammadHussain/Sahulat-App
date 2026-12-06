@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", sans-serif;
+  --color-ink: #12202b;
+  --color-harbor: #0b3b3c;
+  --color-sea: #0e7c7b;
+  --color-sea-soft: #d9efec;
+  --color-saffron: #f2a93b;
+  --color-mist: #f1f5f7;
+  --color-line: #dbe3e8;
+  --color-coral: #e2574c;
+  --color-slate-text: #5b6b78;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-saffron,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea;
+  }
+  .btn-primary { @apply bg-sea text-white hover:bg-harbor; }
+  .btn-saffron { @apply bg-saffron text-ink hover:brightness-95; }
+  .btn-ghost { @apply border border-line bg-white text-ink hover:bg-mist; }
+  .btn-danger { @apply bg-coral text-white hover:brightness-95; }
+  .card { @apply rounded-xl border border-line bg-white p-5; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-sea focus:ring-2 focus:ring-sea/20;
+  }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .err { @apply mt-1 text-xs text-coral; }
+}
+
+/* The one animated moment: the current step in the tracker pulses */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(14, 124, 123, 0.45); }
+  100% { box-shadow: 0 0 0 12px rgba(14, 124, 123, 0); }
+}
+.step-now { animation: pulse-ring 1.6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-now { animation: none; }
+}

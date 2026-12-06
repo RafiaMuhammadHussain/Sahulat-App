@@ -1,0 +1,22 @@
+# node_modules
+# dist
+
+
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
