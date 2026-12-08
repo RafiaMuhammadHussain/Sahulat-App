@@ -4,7 +4,7 @@ const User = require("../models/User");
 
 function initSocket(httpServer) {
   const io = new Server(httpServer, {
-    cors: { origin: "http://localhost:5173" },
+   cors: { origin: true },
   });
 
   // Every socket must send a valid JWT, same as the REST API

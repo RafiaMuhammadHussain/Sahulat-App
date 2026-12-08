@@ -11,7 +11,7 @@ connectDB();
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({ origin: true }));
 app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
@@ -36,6 +36,11 @@ const io = initSocket(server);
 app.set("io", io);
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, function () {
-  console.log("Server running on port " + PORT);
-});
+
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  server.listen(PORT, function () {
+    console.log("Server running on port " + PORT);
+  });
+}
