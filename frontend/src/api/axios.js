@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const SERVER_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+export const SERVER_URL = import.meta.env.VITE_API_URL || "https://sahulat-app-six.vercel.app";
 
 const api = axios.create({ baseURL: SERVER_URL + "/api" });
 
